@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MindAR Face: маска</title>
+
+  <!-- A-Frame: 3D-сцена -->
+  <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+  <!-- MindAR в режиме Face Tracking -->
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-face-aframe.prod.js"></script>
+</head>
+<body>
+
+  <!-- mindar-face включает фронтальную камеру и трекинг лица -->
+  <a-scene mindar-face>
+
+    <!-- ШЛЯПА: привязка к точке 10 (верх лба) -->
+    <a-entity mindar-face-target="anchor: 10">
+      <!-- внутренний контейнер — это наши "ручки настройки" масштаба и позиции -->
+      <a-entity position="0 0.1 -0.1" scale="1 1 1" rotation="-10 0 0">
+        <a-cylinder position="0 0.15 0" radius="0.32" height="0.3" color="#1a1a1a"></a-cylinder>
+        <a-cylinder position="0 0 0" radius="0.5" height="0.02" color="#111111"></a-cylinder>
+      </a-entity>
+    </a-entity>
+
+    <!-- ОЧКИ: привязка к точке 168 (переносица) -->
+    <a-entity mindar-face-target="anchor: 168">
+      <a-entity position="0 -0.05 0.15" scale="1 1 1">
+        <a-cylinder rotation="90 0 0" position="-0.16 0 0" radius="0.12" height="0.02" color="#000000"></a-cylinder>
+        <a-cylinder rotation="90 0 0" position="0.16 0 0" radius="0.12" height="0.02" color="#000000"></a-cylinder>
+        <a-box position="0 0 0" width="0.1" height="0.02" depth="0.02" color="#000000"></a-box>
+      </a-entity>
+    </a-entity>
+
+    <!-- АНИМИРОВАННАЯ РАМКА: 4 шарика, вращающиеся вокруг лица -->
+    <a-entity mindar-face-target="anchor: 168">
+      <a-entity animation="property: rotation; from: 0 0 0; to: 0 0 360; loop: true; dur: 6000; easing: linear">
+        <a-sphere position="0.6 0 0.2" radius="0.05" color="#ffcc00"></a-sphere>
+        <a-sphere position="-0.6 0 0.2" radius="0.05" color="#ff3366"></a-sphere>
+        <a-sphere position="0 0.6 0.2" radius="0.05" color="#33ccff"></a-sphere>
+        <a-sphere position="0 -0.6 0.2" radius="0.05" color="#66ff66"></a-sphere>
+      </a-entity>
+    </a-entity>
+
+  </a-scene>
+
+</body>
+</html>
