@@ -10,31 +10,30 @@
 </head>
 <body>
 
-  <a-scene mindar-face embedded
+  <a-scene mindar-face
            vr-mode-ui="enabled: false"
            device-orientation-permission-ui="enabled: false">
 
-    <!-- Камерой управляет MindAR, поэтому active="false" -->
     <a-camera active="false" position="0 0 0"></a-camera>
 
     <!-- ШЛЯПА: точка 10 = верх лба -->
     <a-entity mindar-face-target="anchorIndex: 10">
-      <a-entity position="0 0.55 0" scale="1 1 1" rotation="-10 0 0">
+      <a-entity position="0 0.55 0" rotation="-10 0 0">
         <a-cylinder position="0 0.15 0" radius="0.32" height="0.3" color="#1a1a1a"></a-cylinder>
         <a-cylinder position="0 0 0" radius="0.5" height="0.02" color="#111111"></a-cylinder>
       </a-entity>
     </a-entity>
 
-    <!-- ОЧКИ: точка 1 = кончик носа (чуть поднимем на переносицу позицией) -->
+    <!-- ОЧКИ: точка 1 = нос -->
     <a-entity mindar-face-target="anchorIndex: 1">
-      <a-entity position="0 0.18 0.15" scale="1 1 1">
+      <a-entity position="0 0.18 0.15">
         <a-cylinder rotation="90 0 0" position="-0.16 0 0" radius="0.12" height="0.02" color="#000000"></a-cylinder>
         <a-cylinder rotation="90 0 0" position="0.16 0 0" radius="0.12" height="0.02" color="#000000"></a-cylinder>
         <a-box position="0 0 0" width="0.1" height="0.02" depth="0.02" color="#000000"></a-box>
       </a-entity>
     </a-entity>
 
-    <!-- АНИМИРОВАННАЯ РАМКА: 4 шарика вокруг лица -->
+    <!-- АНИМИРОВАННАЯ РАМКА -->
     <a-entity mindar-face-target="anchorIndex: 1">
       <a-entity position="0 0.1 0.2"
                 animation="property: rotation; from: 0 0 0; to: 0 0 360; loop: true; dur: 6000; easing: linear">
@@ -46,6 +45,20 @@
     </a-entity>
 
   </a-scene>
+
+  <script>
+    // "Пинатель": делает то же, что и открытие консоли —
+    // принудительно пересчитывает размер сцены и перезапускает рендер.
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        var sceneEl = document.querySelector('a-scene');
+        if (sceneEl && sceneEl.renderer) {
+          sceneEl.renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+        window.dispatchEvent(new Event('resize'));
+      }, 1500);
+    });
+  </script>
 
 </body>
 </html>
