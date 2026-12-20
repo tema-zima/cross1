@@ -135,30 +135,5 @@
     Запустить AR
   </button>
 </div>
-
-<script>
-  // Проверяем поддержку WebXR и показываем кнопку
-  if (navigator.xr) {
-    navigator.xr.isSessionSupported('immersive-ar').then((supported) => {
-      if (supported) {
-        const arButton = document.getElementById('ar-button');
-        arButton.style.display = 'block';
-        arButton.addEventListener('click', async () => {
-          try {
-            const session = await navigator.xr.requestSession('immersive-ar', {
-              requiredFeatures: ['local-floor'],
-              optionalFeatures: ['dom-overlay'],
-              domOverlay: { root: document.body }
-            });
-            // Передаём сессию в Unity (если Unity слушает это событие)
-            window.dispatchEvent(new CustomEvent('webxr-session-start', { detail: session }));
-          } catch (err) {
-            alert('Не удалось запустить AR: ' + err.message);
-          }
-        });
-      }
-    });
-  }
-</script>
   </body>
 </html>
