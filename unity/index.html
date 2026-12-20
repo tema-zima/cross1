@@ -5,35 +5,31 @@
 </div>
 
 <script>
+  // Функция запуска AR (вызывается после загрузки Unity)
+  function startAR() {
+    if (window.unityInstance) {
+      window.unityInstance.SendMessage('WebXRManager', 'StartAR');
+    } else {
+      alert('Unity ещё не загрузился');
+    }
+  }
+
+  // Показываем кнопку только если WebXR поддерживается
   if (navigator.xr) {
     navigator.xr.isSessionSupported('immersive-ar').then((supported) => {
       if (supported) {
         const btn = document.getElementById('ar-btn');
         btn.style.display = 'block';
-        
-        btn.addEventListener('click', async () => {
-          try {
-            // Запускаем AR-сессию напрямую через браузер
-            const session = await navigator.xr.requestSession('immersive-ar', {
-              requiredFeatures: ['local-floor'],
-              optionalFeatures: ['dom-overlay', 'hit-test'],
-              domOverlay: { root: document.body }
-            });
-            
-            // Передаём сессию в Unity через глобальное событие
-            window.WebXRSession = session;
-            window.dispatchEvent(new Event('webxr-session-started'));
-            
-            // Скрываем кнопку после запуска
-            btn.style.display = 'none';
-            
-            console.log('AR-сессия запущена успешно');
-          } catch (err) {
-            alert('Ошибка AR: ' + err.message);
-            console.error(err);
-          }
-        });
+        btn.addEventListener('click', startAR);
       }
     });
   }
+
+  // Ждём загрузки Unity (проверяем каждую секунду)
+  const checkUnity = setInterval(() => {
+    if (window.unityInstance) {
+      clearInterval(checkUnity);
+      console.log('Unity загружен, готов к AR');
+    }
+  }, 1000);
 </script>
