@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ПР3 Задание 6: A-Frame WebXR Viewer-Space</title>
+    <!-- Подключаем A-Frame -->
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+</head>
+<body>
+    <!-- 
+      webxr="requiredFeatures: local-floor" — включает режим AR/VR с отслеживанием пола.
+      renderer="antialias: true" — для красоты.
+    -->
+    <a-scene webxr="requiredFeatures: local-floor; optionalFeatures: dom-overlay;" 
+             renderer="antialias: true; colorManagement: true;">
+        
+        <!-- Базовое освещение (чтобы куб не был черным в AR) -->
+        <a-entity light="type: ambient; intensity: 0.8;"></a-entity>
+        <a-entity light="type: directional; intensity: 0.5; position: 1 1 1;"></a-entity>
+
+        <!-- 
+          КАМЕРА: 
+          active="false" — отключаем стандартную камеру A-Frame, чтобы WebXR взял управление на себя.
+          position="0 0 0" — начальная точка.
+        -->
+        <a-camera active="false" position="0 0 0">
+            <!-- 
+              КУБ В VIEWER-SPACE:
+              Мы вкладываем куб ВНУТРЬ камеры. 
+              Теперь его позиция относительна глаз пользователя.
+              position="0 0 -1" — означает "на 1 метр вперед от глаз".
+              (В Three.js/WebXR Z часто инвертирован относительно A-Frame, поэтому используем -1 или 1, проверим на телефоне).
+            -->
+            <a-box position="0 0 -1.5" scale="0.2 0.2 0.2" color="#00c853" shadow></a-box>
+        </a-camera>
+
+    </a-scene>
+</body>
+</html>
